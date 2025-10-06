@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Adoption Center</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: #333;
+    }
+
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ff6b6b;
+      padding: 1rem 2rem;
+    }
+    nav h1 {
+      color: #fff;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+    }
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    
+    .hero {
+      background: url('https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .hero button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #ff6b6b;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .hero button:hover {
+      background: #ffe0e0;
+    }
+
+    
+    .pets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .pet-card {
+      background: #f8f8f8;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .pet-card img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    .pet-card h3 {
+      margin: 10px 0;
+      color: #ff6b6b;
+    }
+
+   
+    .contact {
+      padding: 40px 20px;
+      background: #fdf2f2;
+    }
+    .contact h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ff6b6b;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    form input, form textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    form button {
+      background: #ff6b6b;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #ff4c4c;
+    }
+    .error {
+      color: red;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    footer a {
+      color: #ff6b6b;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <h1>PetAdopt</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#pets">Pets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <h2>Find Your New Best Friend</h2>
+    <button>Adopt Now</button>
+  </section>
+
+  
+  <section id="pets" class="pets">
+    <div class="pet-card">
+      <img src="https://placekitten.com/300/200" alt="Kitten">
+      <h3>Fluffy</h3>
+      <p>2 months old, playful kitten looking for a home.</p>
+    </div>
+    <div class="pet-card">
+      <img src="https://placedog.net/400/300?id=1" alt="Dog">
+      <h3>Buddy</h3>
+      <p>3 years old, loyal dog who loves long walks.</p>
+    </div>
+    <div class="pet-card">
+      <img src="https://placekitten.com/301/200" alt="Cat">
+      <h3>Mittens</h3>
+      <p>1 year old cat, gentle and affectionate.</p>
+    </div>
+  </section>
+
+ 
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <p class="error" id="errorMsg"></p>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  
+  <footer>
+    <p>© 2025 Pet Adoption Center</p>
+    <p>
+      <a href="#">Facebook</a> |
+      <a href="#">Instagram</a> |
+      <a href="#">Twitter</a>
+    </p>
+  </footer>
+
+ 
+  <script>
+    const form = document.getElementById('contactForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', function(e) {
+      errorMsg.textContent = '';
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(name.length < 2) {
+        errorMsg.textContent = "Name must be at least 2 characters.";
+        e.preventDefault();
+      } else if(!email.includes('@') || !email.includes('.')) {
+        errorMsg.textContent = "Please enter a valid email.";
+        e.preventDefault();
+      } else if(message.length < 10) {
+        errorMsg.textContent = "Message must be at least 10 characters.";
+        e.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+</html>
